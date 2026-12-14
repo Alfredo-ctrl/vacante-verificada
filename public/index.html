@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vacante Verificada</title>
+  <style>
+    :root {
+      --bg: #f6f7f8;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #d4d4d8;
+      --accent: #166534;
+      --accent-hover: #14532d;
+      --accent-soft: #f0fdf4;
+      --error-text: #991b1b;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .contenedor {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+    }
+
+    .marca {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .subtitulo-header {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .nota-seccion {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .campo {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primario {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-primario:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primario:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secundario {
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-secundario:hover:not(:disabled) {
+      background-color: var(--bg);
+    }
+
+    .btn-secundario:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .aviso-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--error-text);
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: 6px;
+    }
+
+    .panel-cobro {
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--bg);
+    }
+
+    .panel-cobro.publicada {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .cobro-titulo {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cobro-detalle {
+      margin: 4px 0;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .cobro-qr {
+      display: block;
+      margin: 12px 0;
+      max-width: 210px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #ffffff;
+      padding: 6px;
+    }
+
+    .cobro-qr-texto {
+      margin: 10px 0;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      user-select: all;
+    }
+
+    .cobro-estado {
+      margin: 10px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .demo-bloque {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .demo-texto {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .lista-vacantes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vacante-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      background-color: var(--surface);
+    }
+
+    .vacante-cabeza {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vacante-puesto {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .vacante-folio {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .vacante-meta {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .vacante-desc {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .vacante-fecha {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .vacio {
+      margin: 12px 0 4px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    footer p {
+      margin: 0 0 4px;
+    }
+
+    .resumen {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .resumen b { color: var(--text); }
+
+    .filtros {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .filtros { grid-template-columns: 1fr; }
+    }
+
+    input[type="search"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .etiqueta-ejemplo {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      white-space: nowrap;
+    }
+
+    .vacante-detalle {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .vacante-detalle p { margin: 0 0 4px; }
+
+    .btn-detalle {
+      margin-top: 10px;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-detalle:hover { text-decoration: underline; }
+
+    .comprobante {
+      border: 1px dashed var(--accent);
+      border-radius: 6px;
+      padding: 14px;
+      margin-top: 10px;
+      background-color: var(--surface);
+    }
+
+    .comprobante-folio {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 2px 0 6px;
+      color: var(--accent);
+    }
+
+    .comprobante p { margin: 0 0 3px; font-size: 13px; color: var(--muted); }
+    .comprobante p b { color: var(--text); }
+
+    .cobro-vence {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .oculto {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <header>
+      <h1 class="marca">Vacante Verificada</h1>
+      <p class="subtitulo-header">Al estudiante no se le cobra nada.</p>
+    </header>
+
+    <p class="resumen" style="margin-bottom:20px">La empresa paga con CoDi antes de publicar. Para los estudiantes siempre es gratis.</p>
+
+    <main class="grid">
+      <section class="panel" aria-labelledby="titulo-publicar">
+        <h2 id="titulo-publicar">Publicar una vacante</h2>
+        <p class="nota-seccion" id="nota-precio">No sale en el tablero hasta que se confirme el pago.</p>
+
+        <form id="form-vacante" novalidate>
+          <div class="campo">
+            <label for="empresa">Empresa</label>
+            <input id="empresa" name="empresa" type="text" required maxlength="120" autocomplete="organization">
+          </div>
+
+          <div class="campo">
+            <label for="puesto">Puesto</label>
+            <input id="puesto" name="puesto" type="text" required maxlength="120">
+          </div>
+
+          <div class="campo">
+            <label for="ciudad">Ciudad</label>
+            <select id="ciudad" name="ciudad">
+              <option value="Monterrey">Monterrey</option>
+              <option value="San Pedro Garza García">San Pedro Garza García</option>
+              <option value="San Nicolás de los Garza">San Nicolás de los Garza</option>
+              <option value="Guadalupe">Guadalupe</option>
+              <option value="Apodaca">Apodaca</option>
+              <option value="Santa Catarina">Santa Catarina</option>
+              <option value="Escobedo">Escobedo</option>
+              <option value="Juárez">Juárez</option>
+              <option value="García">García</option>
+              <option value="Santiago">Santiago</option>
+              <option value="Cadereyta">Cadereyta</option>
+              <option value="Pesquería">Pesquería</option>
+              <option value="Otra">Otra</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="sueldo">Sueldo mensual en MXN (opcional)</label>
+            <input id="sueldo" name="sueldo" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej. 12000">
+          </div>
+
+          <div class="campo">
+            <label for="descripcion">Descripción corta (opcional)</label>
+            <textarea id="descripcion" name="descripcion" rows="3" maxlength="500" placeholder="Horario, requisitos o dirección"></textarea>
+          </div>
+
+          <button id="btn-enviar" class="btn-primario" type="submit">Registrar y generar cobro</button>
+        </form>
+
+        <div id="form-error" class="aviso-error oculto" role="alert"></div>
+
+        <div id="panel-cobro" class="panel-cobro oculto" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-tablero">
+        <h2 id="titulo-tablero">Tablero de vacantes</h2>
+        <p class="nota-seccion">Solo aparecen vacantes pagadas; las de "Ejemplo" son de muestra.</p>
+        <p class="resumen" id="resumen-tablero"></p>
+        <div class="filtros">
+          <div>
+            <label for="buscar">Buscar puesto o empresa</label>
+            <input id="buscar" type="search" placeholder="Ej. capturista, taller, CNC">
+          </div>
+          <div>
+            <label for="filtro-ciudad">Ciudad</label>
+            <select id="filtro-ciudad">
+              <option value="">Todas</option>
+            </select>
+          </div>
+        </div>
+        <div id="contenedor-tablero">
+          <p class="vacio">Cargando vacantes...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>¿Te piden dinero para postularte a una vacante de aquí? No pagues: en este tablero al estudiante no se le cobra.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("form-vacante");
+      const btnEnviar = document.getElementById("btn-enviar");
+      const formError = document.getElementById("form-error");
+      const panelCobro = document.getElementById("panel-cobro");
+      const contenedorTablero = document.getElementById("contenedor-tablero");
+      const notaPrecio = document.getElementById("nota-precio");
+
+      let pollTimer = null;
+      let vacanteActualId = null;
+      let listaCompleta = [];
+      const inputBuscar = document.getElementById("buscar");
+      const filtroCiudad = document.getElementById("filtro-ciudad");
+      const resumenTablero = document.getElementById("resumen-tablero");
+
+      function limpiarElemento(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function mostrarErrorForm(mensaje) {
+        if (!mensaje) {
+          formError.classList.add("oculto");
+          formError.textContent = "";
+          return;
+        }
+        formError.textContent = mensaje;
+        formError.classList.remove("oculto");
+      }
+
+      function formatearFecha(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleString("es-MX", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function haceCuanto(iso) {
+        if (!iso) return "";
+        const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+        if (!Number.isFinite(min) || min < 0) return "";
+        if (min < 2) return "hace un momento";
+        if (min < 60) return "hace " + min + " min";
+        const horas = Math.floor(min / 60);
+        if (horas < 24) return "hace " + horas + (horas === 1 ? " hora" : " horas");
+        const dias = Math.floor(horas / 24);
+        return "hace " + dias + (dias === 1 ? " día" : " días");
+      }
+
+      function formatearSueldo(valor) {
+        if (typeof valor !== "number" || !Number.isFinite(valor)) return "";
+        return "$" + valor.toLocaleString("es-MX") + " MXN / mes";
+      }
+
+      function detenerPolling() {
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      function renderPanelCobro(v) {
+        limpiarElemento(panelCobro);
+        panelCobro.classList.remove("oculto");
+
+        if (v.estado === "publicada") {
+          panelCobro.classList.add("publicada");
+          const titulo = document.createElement("p");
+          titulo.className = "cobro-titulo";
+          titulo.textContent = "Vacante publicada";
+          panelCobro.appendChild(titulo);
+
+          const comp = document.createElement("div");
+          comp.className = "comprobante";
+
+          const compTitulo = document.createElement("p");
+          compTitulo.textContent = "Comprobante de publicación";
+          comp.appendChild(compTitulo);
+
+          const folioEl = document.createElement("p");
+          folioEl.className = "comprobante-folio";
+          folioEl.textContent = v.folio || "";
+          comp.appendChild(folioEl);
+
+          const lineas = [
+            ["Puesto", v.puesto],
+            ["Empresa", v.empresa],
+            ["Ciudad", v.ciudad || ""],
+            ["Pago confirmado por CoDi", formatearFecha(v.publicada_en)],
+          ];
+          for (const [etiqueta, valor] of lineas) {
+            if (!valor) continue;
+            const p = document.createElement("p");
+            const b = document.createElement("b");
+            b.textContent = etiqueta + ": ";
+            p.appendChild(b);
+            p.appendChild(document.createTextNode(valor));
+            comp.appendChild(p);
+          }
+
+          const nota = document.createElement("p");
+          nota.textContent = "Guarda este folio. Con él se puede comprobar que la vacante sí se pagó.";
+          comp.appendChild(nota);
+
+          panelCobro.appendChild(comp);
+          return;
+        }
+
+        panelCobro.classList.remove("publicada");
+
+        const titulo = document.createElement("p");
+        titulo.className = "cobro-titulo";
+        titulo.textContent = "Cobro CoDi generado";
+        panelCobro.appendChild(titulo);
+
+        if (v.concepto) {
+          const conceptoP = document.createElement("p");
+          conceptoP.className = "cobro-detalle";
+          conceptoP.textContent = "Concepto: " + v.concepto;
+          panelCobro.appendChild(conceptoP);
+        }
+
+        const errorCobro = v.cobro_error || v.error;
+        if (errorCobro) {
+          const errP = document.createElement("div");
+          errP.className = "aviso-error";
+          errP.textContent = "Error al conectar con pey: " + errorCobro;
+          panelCobro.appendChild(errP);
+        }
+
+        const qrImagenRaw = typeof v.qr_imagen === "string" ? v.qr_imagen.trim() : "";
+        const qrStringRaw = typeof v.qr_string === "string" ? v.qr_string.trim() : "";
+        let mostroQr = false;
+
+        if (qrImagenRaw) {
+          const src = qrImagenRaw.startsWith("data:image/")
+            ? qrImagenRaw
+            : (/^[A-Za-z0-9+/=\r\n]+$/.test(qrImagenRaw) ? "data:image/png;base64," + qrImagenRaw : "");
+          if (src) {
+            const img = document.createElement("img");
+            img.className = "cobro-qr";
+            img.src = src;
+            img.alt = "Código QR CoDi para pagar la publicación";
+            panelCobro.appendChild(img);
+            mostroQr = true;
+          }
+        } else if (qrStringRaw) {
+          const labelQr = document.createElement("p");
+          labelQr.className = "cobro-detalle";
+          labelQr.textContent = "Código CoDi (copiar):";
+          panelCobro.appendChild(labelQr);
+
+          const qrTexto = document.createElement("p");
+          qrTexto.className = "cobro-qr-texto";
+          qrTexto.textContent = qrStringRaw;
+          panelCobro.appendChild(qrTexto);
+
+          const btnCopiar = document.createElement("button");
+          btnCopiar.type = "button";
+          btnCopiar.className = "btn-secundario";
+          btnCopiar.textContent = "Copiar código";
+          btnCopiar.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(qrStringRaw);
+              btnCopiar.textContent = "Copiado";
+            } catch {
+              btnCopiar.textContent = "Cópialo a mano, por favor";
+            }
+          });
+          panelCobro.appendChild(btnCopiar);
+          mostroQr = true;
+        }
+
+        if (mostroQr) {
+          const instrP = document.createElement("p");
+          instrP.className = "cobro-detalle";
+          instrP.textContent = "Escanea el código desde la app de tu banco para pagar con CoDi.";
+          panelCobro.appendChild(instrP);
+        }
+
+        const montoP = document.createElement("p");
+        montoP.className = "cobro-detalle";
+        montoP.textContent = "Monto: $" + (v.monto || "0.01") + " MXN";
+        panelCobro.appendChild(montoP);
+
+        const estadoP = document.createElement("p");
+        estadoP.className = "cobro-estado";
+        estadoP.textContent = "Esperando que se confirme el pago";
+        panelCobro.appendChild(estadoP);
+
+        if (v.cobro_expira_en && mostroQr) {
+          const vence = document.createElement("p");
+          vence.className = "cobro-vence";
+          const actualizarVence = () => {
+            const min = Math.round((new Date(v.cobro_expira_en).getTime() - Date.now()) / 60000);
+            vence.textContent = min > 0
+              ? "El código vence en " + min + (min === 1 ? " minuto." : " minutos.")
+              : "El código ya venció. Registra la vacante otra vez para generar uno nuevo.";
+          };
+          actualizarVence();
+          panelCobro.appendChild(vence);
+        }
+
+        if (errorCobro && !v.demo) {
+          const btnReintento = document.createElement("button");
+          btnReintento.type = "button";
+          btnReintento.className = "btn-secundario";
+          btnReintento.textContent = "Volver a generar el cobro";
+          btnReintento.addEventListener("click", async () => {
+            btnReintento.disabled = true;
+            btnReintento.textContent = "Generando...";
+            try {
+              const resp = await fetch("/api/vacantes/" + encodeURIComponent(v.id) + "/reintentar-cobro", { method: "POST" });
+              const data = await resp.json();
+              if (!resp.ok) {
+                mostrarErrorForm(data.error || "No se pudo generar el cobro otra vez.");
+                btnReintento.disabled = false;
+                btnReintento.textContent = "Volver a generar el cobro";
+                return;
+              }
+              renderPanelCobro(data);
+              iniciarPolling(data.id);
+            } catch {
+              mostrarErrorForm("Error de conexión al generar el cobro.");
+              btnReintento.disabled = false;
+              btnReintento.textContent = "Volver a generar el cobro";
+            }
+          });
+          panelCobro.appendChild(btnReintento);
+        }
+
+        if (v.demo) {
+          const demoBloque = document.createElement("div");
+          demoBloque.className = "demo-bloque";
+
+          const demoTexto = document.createElement("p");
+          demoTexto.className = "demo-texto";
+          demoTexto.textContent = "Modo demo: falta la llave de pey para generar el QR y el cobro real.";
+          demoBloque.appendChild(demoTexto);
+
+          const btnDemo = document.createElement("button");
+          btnDemo.type = "button";
+          btnDemo.className = "btn-secundario";
+          btnDemo.textContent = "Simular confirmación (solo demo)";
+          btnDemo.addEventListener("click", async () => {
+            btnDemo.disabled = true;
+            try {
+              const resp = await fetch("/api/vacantes/" + encodeURIComponent(v.id) + "/confirmar-demo", {
+                method: "POST",
+              });
+              const data = await resp.json();
+              if (!resp.ok) {
+                mostrarErrorForm(data.error || "No se pudo simular la confirmación");
+                btnDemo.disabled = false;
+                return;
+              }
+              detenerPolling();
+              renderPanelCobro(data);
+              await cargarTablero();
+            } catch {
+              mostrarErrorForm("Error de red al confirmar en modo demo");
+              btnDemo.disabled = false;
+            }
+          });
+          demoBloque.appendChild(btnDemo);
+          panelCobro.appendChild(demoBloque);
+        }
+      }
+
+      function iniciarPolling(id) {
+        detenerPolling();
+        vacanteActualId = id;
+        pollTimer = setInterval(async () => {
+          if (!vacanteActualId) return;
+          try {
+            const resp = await fetch("/api/vacantes/" + encodeURIComponent(vacanteActualId));
+            if (!resp.ok) return;
+            const data = await resp.json();
+            if (data.estado === "publicada") {
+              detenerPolling();
+              renderPanelCobro(data);
+              await cargarTablero();
+            }
+          } catch {
+            // Si falla una ronda de polling, se reintenta en la siguiente
+          }
+        }, 3000);
+      }
+
+      function renderTablero(lista) {
+        limpiarElemento(contenedorTablero);
+
+        if (!Array.isArray(lista) || lista.length === 0) {
+          const p = document.createElement("p");
+          p.className = "vacio";
+          p.textContent = "Todavía no hay vacantes publicadas.";
+          contenedorTablero.appendChild(p);
+          return;
+        }
+
+        const ul = document.createElement("ul");
+        ul.className = "lista-vacantes";
+
+        for (const v of lista) {
+          const li = document.createElement("li");
+          li.className = "vacante-item";
+
+          const cabeza = document.createElement("div");
+          cabeza.className = "vacante-cabeza";
+
+          const puesto = document.createElement("h3");
+          puesto.className = "vacante-puesto";
+          puesto.textContent = v.puesto || "";
+          cabeza.appendChild(puesto);
+
+          if (v.folio) {
+            const folio = document.createElement("span");
+            folio.className = "vacante-folio";
+            folio.textContent = v.folio;
+            cabeza.appendChild(folio);
+          }
+
+          if (v.ejemplo) {
+            const etiqueta = document.createElement("span");
+            etiqueta.className = "etiqueta-ejemplo";
+            etiqueta.textContent = "Ejemplo";
+            cabeza.appendChild(etiqueta);
+          }
+
+          li.appendChild(cabeza);
+
+          const partesMeta = [v.empresa];
+          if (v.ciudad) partesMeta.push(v.ciudad);
+          if (typeof v.sueldo === "number") partesMeta.push(formatearSueldo(v.sueldo));
+
+          const meta = document.createElement("p");
+          meta.className = "vacante-meta";
+          meta.textContent = partesMeta.filter(Boolean).join(" · ");
+          li.appendChild(meta);
+
+          if (v.descripcion) {
+            const desc = document.createElement("p");
+            desc.className = "vacante-desc";
+            desc.textContent = v.descripcion;
+            li.appendChild(desc);
+          }
+
+          if (v.publicada_en) {
+            const fecha = document.createElement("p");
+            fecha.className = "vacante-fecha";
+            const relativo = haceCuanto(v.publicada_en);
+            fecha.textContent = "Publicada " + (relativo || formatearFecha(v.publicada_en));
+            li.appendChild(fecha);
+          }
+
+          const detalle = document.createElement("div");
+          detalle.className = "vacante-detalle oculto";
+          const lineasDetalle = [
+            "Folio de pago: " + (v.folio || "sin folio"),
+            "Publicada el " + formatearFecha(v.publicada_en) + ", después de confirmarse el pago por CoDi.",
+            v.ejemplo
+              ? "Esta es una vacante de ejemplo para mostrar el tablero."
+              : "Si te piden dinero para postularte, no es esta vacante: aquí al estudiante no se le cobra.",
+          ];
+          for (const linea of lineasDetalle) {
+            const p = document.createElement("p");
+            p.textContent = linea;
+            detalle.appendChild(p);
+          }
+
+          const btnDetalle = document.createElement("button");
+          btnDetalle.type = "button";
+          btnDetalle.className = "btn-detalle";
+          btnDetalle.textContent = "Ver cómo se verificó";
+          btnDetalle.setAttribute("aria-expanded", "false");
+          btnDetalle.addEventListener("click", () => {
+            const abierto = detalle.classList.toggle("oculto") === false;
+            btnDetalle.setAttribute("aria-expanded", String(abierto));
+            btnDetalle.textContent = abierto ? "Ocultar detalle" : "Ver cómo se verificó";
+          });
+
+          li.appendChild(btnDetalle);
+          li.appendChild(detalle);
+          ul.appendChild(li);
+        }
+
+        contenedorTablero.appendChild(ul);
+      }
+
+      function aplicarFiltros() {
+        const texto = inputBuscar.value.trim().toLowerCase();
+        const ciudad = filtroCiudad.value;
+        const filtradas = listaCompleta.filter((v) => {
+          const coincideTexto = !texto ||
+            (v.puesto + " " + v.empresa + " " + (v.descripcion || "")).toLowerCase().includes(texto);
+          const coincideCiudad = !ciudad || v.ciudad === ciudad;
+          return coincideTexto && coincideCiudad;
+        });
+
+        if (filtradas.length === 0 && listaCompleta.length > 0) {
+          limpiarElemento(contenedorTablero);
+          const p = document.createElement("p");
+          p.className = "vacio";
+          p.textContent = "No salió ninguna vacante con esa búsqueda. Prueba con otra palabra o quita el filtro de ciudad.";
+          contenedorTablero.appendChild(p);
+          return;
+        }
+        renderTablero(filtradas);
+      }
+
+      function actualizarResumen() {
+        const empresas = new Set(listaCompleta.map((v) => v.empresa)).size;
+        const ciudades = new Set(listaCompleta.map((v) => v.ciudad).filter(Boolean)).size;
+        resumenTablero.textContent = "";
+        const b1 = document.createElement("b");
+        b1.textContent = listaCompleta.length + (listaCompleta.length === 1 ? " vacante verificada" : " vacantes verificadas");
+        resumenTablero.appendChild(b1);
+        resumenTablero.appendChild(document.createTextNode(
+          " de " + empresas + (empresas === 1 ? " empresa" : " empresas") +
+          " en " + ciudades + (ciudades === 1 ? " ciudad" : " ciudades") + " de Nuevo León"
+        ));
+
+        const ciudadActual = filtroCiudad.value;
+        const opciones = [...new Set(listaCompleta.map((v) => v.ciudad).filter(Boolean))].sort();
+        limpiarElemento(filtroCiudad);
+        const todas = document.createElement("option");
+        todas.value = "";
+        todas.textContent = "Todas";
+        filtroCiudad.appendChild(todas);
+        for (const ciudad of opciones) {
+          const opt = document.createElement("option");
+          opt.value = ciudad;
+          opt.textContent = ciudad;
+          filtroCiudad.appendChild(opt);
+        }
+        filtroCiudad.value = opciones.includes(ciudadActual) ? ciudadActual : "";
+      }
+
+      async function cargarTablero() {
+        try {
+          const resp = await fetch("/api/vacantes");
+          if (!resp.ok) throw new Error();
+          listaCompleta = await resp.json();
+          actualizarResumen();
+          aplicarFiltros();
+        } catch {
+          limpiarElemento(contenedorTablero);
+          const p = document.createElement("p");
+          p.className = "vacio";
+          p.textContent = "No se pudo cargar el tablero de vacantes.";
+          contenedorTablero.appendChild(p);
+        }
+      }
+
+      async function cargarEstado() {
+        try {
+          const resp = await fetch("/api/estado");
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (data && data.precio) {
+            notaPrecio.textContent =
+              "No sale en el tablero hasta que se pague ($" +
+              data.precio +
+              " MXN).";
+          }
+        } catch {
+          // Mantiene el texto por defecto
+        }
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        mostrarErrorForm("");
+
+        const empresa = form.empresa.value.trim();
+        const puesto = form.puesto.value.trim();
+        const ciudad = form.ciudad.value;
+        const sueldoRaw = form.sueldo.value.trim();
+        const descripcion = form.descripcion.value.trim();
+
+        if (!empresa || !puesto) {
+          mostrarErrorForm("Escribe el nombre de la empresa y el puesto.");
+          return;
+        }
+
+        let sueldo = null;
+        if (sueldoRaw !== "") {
+          const num = Number(sueldoRaw);
+          if (!Number.isFinite(num) || num < 0) {
+            mostrarErrorForm("El sueldo tiene que ser 0 o mayor.");
+            return;
+          }
+          sueldo = num;
+        }
+
+        btnEnviar.disabled = true;
+        try {
+          const resp = await fetch("/api/vacantes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ empresa, puesto, ciudad, sueldo, descripcion }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            mostrarErrorForm(data.error || "No se pudo registrar la vacante.");
+            return;
+          }
+
+          form.reset();
+          renderPanelCobro(data);
+          panelCobro.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          iniciarPolling(data.id);
+        } catch {
+          mostrarErrorForm("Error de conexión al registrar la vacante.");
+        } finally {
+          btnEnviar.disabled = false;
+        }
+      });
+
+      inputBuscar.addEventListener("input", aplicarFiltros);
+      filtroCiudad.addEventListener("change", aplicarFiltros);
+
+      cargarEstado();
+      cargarTablero();
+    })();
+  </script>
+</body>
+</html>
