@@ -1,0 +1,15 @@
+{
+  "description": "Publicación de vacantes verificada con cobro CoDi vía pey",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "vacante-verificada",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node pruebas.js"
+  },
+  "version": "1.0.0",
+  "author": "Alfredo Ramos Olivan"
+}

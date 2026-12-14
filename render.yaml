@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: vacante-verificada
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    envVars:
+      - key: PEY_API_KEY
+        sync: false
+      - key: PEY_WEBHOOK_SECRET
+        sync: false
+      - key: PEY_API_BASE
+        value: https://api.pey.mx
+      - key: PRECIO_PUBLICACION
+        value: "0.01"
