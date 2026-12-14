@@ -185,7 +185,7 @@ async function crearCobroPey(vacante) {
     amount: Number.isFinite(amount) ? amount : 0.01,
     concept: "Publicación verificada",
     expiration: 3600,
-    numRef: vacante.num_ref,
+    numRef: String(vacante.num_ref),
     generateImage: true,
     metadata: {
       vacante_id: vacante.id,
@@ -213,9 +213,10 @@ async function crearCobroPey(vacante) {
   if (!resp.ok) {
     const msg =
       data.message ||
-      data.error ||
+      (data.error && typeof data.error === "object" ? data.error.message : data.error) ||
       (Array.isArray(data.errors) ? data.errors.map((e) => e.message || e).join(", ") : null) ||
       `Error HTTP ${resp.status} de pey`;
+    console.error(`pey /codi/qr respondió ${resp.status}: ${msg}`);
     throw new Error(msg);
   }
 
